@@ -1,0 +1,328 @@
+/* Brand theme (v5) — per latest spec */
+:root{
+  --brand-header-bg: #0B3373; /* header background */
+  --brand-yellow: #FFD84C;    /* button / hover accent */
+  --brand-navy: #0E1A2A;      /* text on yellow */
+}
+
+/* Header background */
+.brand-header{
+  background: var(--brand-header-bg);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+/* Header Donate button — exact geometry & typography from spec */
+.btn-primary{
+  width: 136px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--brand-yellow);
+  color: var(--brand-navy);
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration:none;
+  box-shadow: 0 2px 8px rgba(63,140,241,0.25);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn-primary:hover{ opacity:.95; box-shadow:0 4px 12px rgba(63,140,241,0.28); }
+.btn-primary:active{ transform: translateY(1px); }
+
+/* Nav links hover: turn yellow */
+.header-nav a:hover{ color: var(--brand-yellow); }
+
+
+/* HERO gradient background (per spec) */
+
+
+.section-inner{ max-width:1440px; margin-left:auto; margin-right:auto; }
+
+
+/* --- HERO overlay gradient tuned to screenshot --- */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  /* Full-width warm glow across the entire top + vertical blend */
+  background-image:
+    radial-gradient(70% 85% at 50% 0%, rgba(255,216,76,0.45) 0%, rgba(255,216,76,0) 60%),
+    radial-gradient(70% 85% at 0% 0%, rgba(255,216,76,0.35) 0%, rgba(255,216,76,0) 55%),
+    radial-gradient(70% 85% at 100% 0%, rgba(255,216,76,0.35) 0%, rgba(255,216,76,0) 55%),
+    linear-gradient(180deg, rgba(255,216,76,0.22) 0%, rgba(60,118,228,0.30) 100%);
+}
+
+/* Primary UA yellow CTA button */
+.btn-ua-yellow{
+  background:#ffd84c;
+  color:#0e1a2a;
+  border-radius:12px;
+  padding:clamp(6px, 0.9vw, 12px) clamp(10px, 1.4vw, 18px);
+  font-weight:600;
+  font-size:clamp(12px, 1.4vw, 16px);
+  box-shadow:0 2px 8px rgba(63,140,241,.25);
+  transition:transform .15s ease, box-shadow .2s ease, background-color .15s ease;
+}
+.btn-ua-yellow:hover{
+  background:#ffe06b;
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(63,140,241,.28);
+}
+.btn-ua-yellow:active{
+  transform:translateY(0);
+  box-shadow:0 2px 8px rgba(63,140,241,.22);
+}
+
+/* HERO typography to match Figma specs */
+.hero-title{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  /* fluid: 28px..64px */
+  font-size:clamp(22px, 5vw, 64px);
+  line-height:1.12;
+  color:#fff;
+  text-shadow:0 4px 8px rgba(0,0,0,0.25);
+}
+@media (max-width: 1024px){
+  .hero-title{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  /* fluid: 28px..64px */
+  font-size:clamp(22px, 5vw, 64px);
+  line-height:1.12;
+  color:#fff;
+  text-shadow:0 4px 8px rgba(0,0,0,0.25);
+}
+}
+@media (max-width: 640px){
+  .hero-title{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  /* fluid: 28px..64px */
+  font-size:clamp(22px, 5vw, 64px);
+  line-height:1.12;
+  color:#fff;
+  text-shadow:0 4px 8px rgba(0,0,0,0.25);
+}
+}
+.hero-h2{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  font-size:clamp(18px, 3.2vw, 44px);
+  color:#fff;
+  text-shadow:0 4px 8px rgba(0,0,0,0.25);
+}
+@media (max-width: 1024px){
+  .hero-h2{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  font-size:clamp(18px, 3.2vw, 44px);
+  color:#fff;
+  text-shadow:0 4px 8px rgba(0,0,0,0.25);
+}
+}
+.hero-lead{
+  font-family:"Montserrat",sans-serif;
+  font-weight:600;
+  font-size:clamp(12px, 1.7vw, 20px);
+  color:#dee8f5;
+}
+
+/* Keep overlay content inside image bounds on all widths */
+.hero-inner{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  justify-content:flex-start;
+  padding: clamp(72px, 16vw, 180px) clamp(16px, 4vw, 32px) clamp(56px, 12vw, 120px);
+  gap: clamp(8px, 2vw, 20px);
+}
+@media (min-width: 768px){
+  .hero-inner{ justify-content:center; }
+}
+@media (min-width: 768px){
+  .hero-inner{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  justify-content:flex-start;
+  padding: clamp(72px, 16vw, 180px) clamp(16px, 4vw, 32px) clamp(56px, 12vw, 120px);
+  gap: clamp(8px, 2vw, 20px);
+}
+@media (min-width: 768px){
+  .hero-inner{ justify-content:center; }
+}
+}
+
+
+/* Hero: keep full map visible, overlay content stays inside safe area */
+.hero-safe{
+  position:absolute;
+  inset: 12% 6% 12% 6%; /* top right bottom left as % of image box */
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap: clamp(8px, 2vw, 20px);
+  padding: 0; /* percentages already define safe area */
+}
+@media (min-width: 640px){
+  .hero-safe{ inset: 12% 8% 12% 8%; }
+}
+@media (min-width: 1024px){
+  .hero-safe{ inset: 14% 10% 14% 8%; }
+}
+@media (min-width: 1280px){
+  .hero-safe{ inset: 15% 12% 16% 8%; }
+}
+
+/* Buttons: compact enough to stay on one line on small screens */
+.hero-safe .actions{ display:flex; gap:12px; flex-wrap:nowrap; }
+.hero-safe .actions .btn-ua-yellow{ white-space:nowrap; }
+
+
+/* --- Small-screen safeguards (<=450px) so text/CTAs never overflow Hero --- */
+@media (max-width: 450px){
+  .hero-safe{ inset: 10% 6% 22% 6%; } /* extra bottom padding inside image */
+  .hero-title{ font-size: clamp(20px, 7vw, 28px); }
+  .hero-h2{ font-size: clamp(16px, 4.8vw, 22px); }
+  .hero-lead{ font-size: clamp(12px, 3.6vw, 15px); }
+  .btn-ua-yellow{ padding: 8px 12px; font-size: 12px; }
+  .hero-safe .actions{ gap:10px; }
+}
+
+@media (max-width: 360px){
+  .hero-safe{ inset: 8% 6% 26% 6%; }
+  .btn-ua-yellow{ padding: 6px 10px; font-size: 11px; }
+}
+
+
+/* === HERO proportional placement (desktop/tablet/mobile) === */
+.hero-shell{ position: relative; }
+.hero-shell .hero-safe{ position: absolute; inset: var(--hero-inset-top,8%) var(--hero-inset-right,6%) var(--hero-inset-bottom,10%) var(--hero-inset-left,6%); }
+
+/* Absolute anchors driven by percentages of the image box */
+.hero-title-abs{ position:absolute; top: var(--hero-title-top, 34%); left:50%; transform: translate(-50%,-50%); width: min(84%, 980px); text-align:center; }
+.hero-left-abs{ position:absolute; top: var(--hero-left-top, 64%); left: var(--hero-left-left, 6%); transform: translateY(-50%); width: min(560px, 60%); }
+.actions-abs{ position:absolute; bottom: var(--hero-actions-bottom, 8%); left: var(--hero-left-left, 6%); }
+
+/* default desktop tuning (≥1024px) */
+@media (min-width:1024px){
+  :root{
+    --hero-title-top: 34%;
+    --hero-left-top: 64%;
+    --hero-actions-bottom: 8%;
+  }
+}
+
+/* tablet (600–1023px) */
+@media (max-width:1023px){
+  :root{
+    --hero-title-top: 33%;
+    --hero-left-top: 63%;
+    --hero-actions-bottom: 9%;
+  }
+  .hero-left-abs{ width: 64%; }
+}
+
+/* mobile (≤599px) keep proportions, tighten safe area */
+@media (max-width:599px){
+  :root{
+    --hero-title-top: 34%;
+    --hero-left-top: 66%;
+    --hero-actions-bottom: 10%;
+  }
+  .hero-shell .hero-safe{ inset: 10% 6% 22% 6%; }
+  .hero-left-abs{ width: 88%; }
+  .hero-title{ font-size: clamp(20px, 7vw, 28px); }
+  .hero-h2{ font-size: clamp(18px, 6vw, 26px); }
+  .hero-lead{ font-size: clamp(12px, 3.8vw, 16px); }
+  .btn-ua-yellow{ padding: 10px 14px; font-size: 12px; }
+  .hero-safe .actions{ gap:10px; }
+}
+
+/* micro mobile (≤360px) */
+@media (max-width:360px){
+  .hero-shell .hero-safe{ inset: 9% 6% 26% 6%; }
+  .btn-ua-yellow{ padding: 8px 12px; font-size: 11px; }
+}
+
+/* Force the requested break */
+.force-break{ display: inline; }
+
+
+/* === Mobile/Small screens adjustments for HERO (ensure buttons under text and never overlap) === */
+@media (max-width: 600px){
+  .actions-abs{
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 12px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .actions-abs .hero-btn{
+    min-width: 140px;
+    padding: 10px 14px;
+    font-size: clamp(13px, 3.4vw, 14px);
+  }
+  .hero-left-abs{
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: min(88%, 540px);
+    margin: 10px auto 0;
+    text-align: left;
+  }
+  .hero-title{
+    font-size: clamp(24px, 6.2vw, 32px);
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+  .hero-sub{
+    font-size: clamp(13px, 3.6vw, 16px);
+    line-height: 1.35;
+  }
+}
+/* Keep two buttons side-by-side for mid tablets too */
+@media (min-width: 601px) and (max-width: 900px){
+  .actions-abs{
+    display:flex;
+    gap:16px;
+    flex-wrap:nowrap;
+  }
+}
+
+/* Ensure donate button text does NOT turn yellow on hover in header; underline instead */
+.header-nav a.btn-primary:hover{
+  color: var(--brand-navy) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hero CTA precise sizing per spec */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+
+  /* Responsive sizing */
+  height: clamp(40px, 4.2vw + 20px, 56px);
+  min-width: 140px;
+  width: clamp(140px, 18vw, 238px);
+  padding: 0 clamp(12px, 1.8vw, 20px);
+
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px 0 rgba(63, 140, 241, 0.25);
+}
+.hero-cta:hover{
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

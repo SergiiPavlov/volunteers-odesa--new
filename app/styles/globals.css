@@ -1,0 +1,28 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --r-base: 12px;
+  --r-lg: 16px;
+}
+html, body { height: 100%; }
+body { @apply text-gray-800 bg-white; }
+
+.btn{
+  @apply inline-flex items-center justify-center px-4 py-2 font-medium;
+  border-radius: var(--r-base);
+}
+.btn-primary{
+  @apply bg-brand-blue text-white hover:opacity-90 transition;
+}
+.card{
+  @apply rounded-[var(--r-base)] border border-gray-200 bg-white shadow-sm;
+}
+.header-sticky{
+  @apply sticky top-0 z-50 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60;
+}
+.lang-switch a{
+  @apply px-2 py-1 rounded-[var(--r-base)] hover:bg-gray-100;
+}

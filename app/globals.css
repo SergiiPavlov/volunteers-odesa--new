@@ -1,0 +1,6 @@
+/* Proxy file to satisfy `import './globals.css'` in app/layout.tsx */
+@import '../styles/globals.css';
+
+@import '../styles/ua-theme.css';
+
+@import '../styles/brand-theme.css';
